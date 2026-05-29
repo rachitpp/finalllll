@@ -1,0 +1,432 @@
+{
+  "settings": {
+    "chunk_size": 400,
+    "chunk_overlap": 75,
+    "vector_k": 15,
+    "bm25_k": 15,
+    "rerank_top_n": 12,
+    "rerank_score_threshold": 0.1,
+    "decomposer_enabled": true,
+    "routing_strict_filter": true
+  },
+  "summary": {
+    "n": 21,
+    "avg_context_recall": 0.6825,
+    "avg_context_precision": 0.2587
+  },
+  "results": [
+    {
+      "id": "dom-01",
+      "question": "What distance and approval are required for travel to qualify as 'domestic travel' under the policy?",
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "factual",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 11,
+      "context_recall": 1.0,
+      "context_precision": 0.0909,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-02",
+      "question": "Which categories of employees are excluded from the domestic travel policy eligibility?",
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "factual",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 11,
+      "context_recall": 1.0,
+      "context_precision": 0.0909,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-03",
+      "question": "Which cities are classified as Category 'A', and how is a location that is not listed as Category 'A' or 'B' classified?",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "factual",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 1.0,
+      "context_precision": 0.5,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-04",
+      "question": "For a Band 8 employee staying overnight in Mumbai with a hotel bill, what is the per-day lodging entitlement and boarding allowance?",
+      "policy": "HRP/007",
+      "difficulty": "hard",
+      "type": "scenario",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 5,
+      "context_recall": 0.5,
+      "context_precision": 0.2,
+      "recall_per_context": [
+        true,
+        false
+      ],
+      "missed_contexts": [
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune."
+      ]
+    },
+    {
+      "id": "dom-05",
+      "question": "What boarding allowance (BA) applies to a same-day journey lasting 10 hours, and to one lasting 7 hours?",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 9,
+      "context_recall": 1.0,
+      "context_precision": 0.1111,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-06",
+      "question": "On a continuing journey, an employee is away for 1 full day plus an additional 14 hours. How is BA/DA calculated for the extra hours?",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 7,
+      "context_recall": 1.0,
+      "context_precision": 0.4286,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-07",
+      "question": "An employee attends a residential training program where meals and refreshments are provided. What lodging (LA) and boarding (BA) can they claim?",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 6,
+      "context_recall": 1.0,
+      "context_precision": 0.5,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-08",
+      "question": "An employee's station stay was expected to last only a week but unexpectedly extends to 14 days. How and from when does the lodging entitlement change?",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 3,
+      "context_recall": 1.0,
+      "context_precision": 0.3333,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-09",
+      "question": "Which expenses are explicitly not reimbursable under the domestic travel policy?",
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "factual",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 12,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "recall_per_context": [
+        false
+      ],
+      "missed_contexts": [
+        "No Reimbursement is permissible for hard drinks, cigarettes and health clubs etc."
+      ]
+    },
+    {
+      "id": "dom-10",
+      "question": "Within how many days must a Travel Expenses Voucher be submitted after a tour, and what happens to a travel advance unadjusted for more than 30 days?",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "factual",
+      "routed_to": [
+        "foreign (1).pdf",
+        "domestic travel.pdf"
+      ],
+      "num_candidates_after_rerank": 11,
+      "context_recall": 1.0,
+      "context_precision": 0.2727,
+      "recall_per_context": [
+        true,
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "for-11",
+      "question": "Which bands does the foreign travel policy apply to, and how is foreign travel handled for employees in other bands?",
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "factual",
+      "routed_to": [
+        "foreign (1).pdf",
+        "domestic travel.pdf"
+      ],
+      "num_candidates_after_rerank": 6,
+      "context_recall": 1.0,
+      "context_precision": 0.3333,
+      "recall_per_context": [
+        true,
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "for-12",
+      "question": "A Band 9 executive travels to Japan for a 10-day business trip. What is the daily allowance (DA)? What would a Band 8 executive receive for the same trip?",
+      "policy": "HRP/017",
+      "difficulty": "hard",
+      "type": "scenario",
+      "routed_to": [
+        "foreign (1).pdf",
+        "domestic travel.pdf"
+      ],
+      "num_candidates_after_rerank": 7,
+      "context_recall": 0.5,
+      "context_precision": 0.1429,
+      "recall_per_context": [
+        true,
+        false
+      ],
+      "missed_contexts": [
+        "'A' Countries: Europe, Taiwan, Japan."
+      ]
+    },
+    {
+      "id": "for-13",
+      "question": "How are the USA, Singapore and UAE classified for DA purposes, and which countries are specifically excluded from the 'C' category?",
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "factual",
+      "routed_to": [
+        "foreign (1).pdf",
+        "domestic travel.pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 1.0,
+      "context_precision": 0.5,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "for-14",
+      "question": "If an executive on a foreign visit is provided both boarding and lodging, what percentage of DA do they receive? What if only lodging is provided?",
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "scenario",
+      "routed_to": [
+        "foreign (1).pdf",
+        "domestic travel.pdf"
+      ],
+      "num_candidates_after_rerank": 14,
+      "context_recall": 1.0,
+      "context_precision": 0.1429,
+      "recall_per_context": [
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "for-15",
+      "question": "When does DA entitlement begin and end on a foreign trip, and what minimum percentage of DA must be supported by bills at settlement?",
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "factual",
+      "routed_to": [
+        "foreign (1).pdf",
+        "domestic travel.pdf"
+      ],
+      "num_candidates_after_rerank": 7,
+      "context_recall": 1.0,
+      "context_precision": 0.2857,
+      "recall_per_context": [
+        true,
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-16",
+      "question": "Hoq muxh qouls be my entitlement for 3 days in mumbai and 2 days in banglore ?",
+      "policy": "HRP/007",
+      "difficulty": "hard",
+      "type": "calculation",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 1.0,
+      "context_precision": 1.0,
+      "recall_per_context": [
+        true,
+        true
+      ],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-17",
+      "question": "Am i entitled for cab in chennai",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "eligibility",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "recall_per_context": [
+        false,
+        false,
+        false
+      ],
+      "missed_contexts": [
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600.",
+        "Local conveyance entitlement by band: Band 9/10 - full day taxi; Band 7/8 - lowest category of App-based Cabs / Auto; Band 5/6 and below - shared auto / cab."
+      ]
+    },
+    {
+      "id": "dom-18",
+      "question": "Can i travel to jaipur by flight",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "eligibility",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "recall_per_context": [
+        false,
+        false,
+        false
+      ],
+      "missed_contexts": [
+        "1.1a 9/10 Air Y Class / 1st AC Rail / Full day Taxi.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600.",
+        "Category 'B' All other State capitals, and Agra, Ahmedabad, Allahabad, Amritsar, Banaras, Baroda, Calicut, Cochin, Coimbatore, Cuttack, Guwahati, Gwalior, Indore, Jabalpur, Kanpur, Ludhiana, Madurai, Nagpur, Surat, Vizag and all Hill Stations."
+      ]
+    },
+    {
+      "id": "dom-19",
+      "question": "Can i pay for hotel and get reimbursed",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "process",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "recall_per_context": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "missed_contexts": [
+        "3.1 The executive shall settle the hotel bills directly with the establishment and shall claim the lodging entitlement (LA) by submitting original bills along with the Travel Expenses Voucher.",
+        "3.2 Reimbursement of lodging shall be made against original bills/cash memos subject to the per-day cap applicable to the executive's band and the city category.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600.",
+        "Within three days of returning from tour, the executive will submit his/her Travel Expenses Voucher in the prescribed form as per Annexure 'A-2' to the Functional Head for approval."
+      ]
+    },
+    {
+      "id": "dom-20",
+      "question": "How to do hotel booking",
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "out_of_scope",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 0.0,
+      "context_precision": 0.0,
+      "recall_per_context": [],
+      "missed_contexts": []
+    },
+    {
+      "id": "dom-21",
+      "question": "Can i take rental cab in banglore",
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "eligibility",
+      "routed_to": [
+        "domestic travel.pdf",
+        "foreign (1).pdf"
+      ],
+      "num_candidates_after_rerank": 2,
+      "context_recall": 0.3333,
+      "context_precision": 0.5,
+      "recall_per_context": [
+        false,
+        true,
+        false
+      ],
+      "missed_contexts": [
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune.",
+        "Local conveyance entitlement by band: Band 9/10 - full day taxi; Band 7/8 - lowest category of App-based Cabs / Auto; Band 5/6 and below - shared auto / cab."
+      ]
+    }
+  ]
+}

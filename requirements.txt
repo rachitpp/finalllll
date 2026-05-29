@@ -1,0 +1,26 @@
+python-dotenv>=1.0.0
+
+# UI — the app.py front-end (uses modern test-ids: stMain, stBottom,
+# stChatInput). Pin to a recent line so those selectors stay valid.
+streamlit>=1.40.0
+
+# LangChain core + classic + community
+langchain>=0.3.0
+langchain-core>=0.3.0
+langchain-community>=0.3.0
+langchain-text-splitters>=0.3.0
+
+# Vector store (Qdrant) + Gemini bindings
+langchain-qdrant>=0.2.0
+qdrant-client>=1.12.0
+langchain-google-genai>=2.0.0
+
+# PDF loading
+pymupdf>=1.24.0
+
+# BM25 + cross-encoder
+rank-bm25>=0.2.2
+sentence-transformers>=3.0.0
+
+# Tracing
+langsmith>=0.1.0

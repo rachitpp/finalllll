@@ -1,0 +1,297 @@
+{
+  "metadata": {
+    "name": "DCM Infotech Travel Policy RAG Eval Set",
+    "description": "15 question/ground-truth/context triples for evaluating a RAG model over two HR travel policies (HRP/007 Domestic Travel and HRP/017 Foreign Travel). Compatible with RAGAS-style evaluation: fields are question, ground_truth, contexts.",
+    "sources": [
+      "HRP/007 - Domestic Travel (domestic_travel.pdf)",
+      "HRP/017 - Foreign Travel (foreign__1_.pdf)"
+    ],
+    "num_items": 21,
+    "difficulty_notes": "Difficulty reflects observed model behavior. 'easy' = single-chunk prose lookup. 'medium' = single clause with branches or two adjacent facts. 'hard' = requires combining a classification with a rate table, or short rule sitting next to a distracting table. The 'hard' items stress table extraction and multi-hop assembly.",
+    "informal_notes": "Items dom-16..dom-21 carry 'informal: true'. They preserve the user's casual phrasing (typos, lowercase, missing punctuation, city nicknames) on purpose, to measure the vocabulary gap between user language and policy language. Break down recall by this flag to see how much the gap costs."
+  },
+  "data": [
+    {
+      "id": "dom-01",
+      "question": "What distance and approval are required for travel to qualify as 'domestic travel' under the policy?",
+      "ground_truth": "Travel must be to a destination more than 100 kilometres from the place of posting within India, and approval must be obtained from the respective Functional Head before travelling.",
+      "contexts": [
+        "Definition of domestic travel: All travel on Company's business to any destination more than 100 kilometers from the place of posting within India after obtaining travel approval from respective Functional Head as applicable."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "factual",
+      "answer_source": "prose clause"
+    },
+    {
+      "id": "dom-02",
+      "question": "Which categories of employees are excluded from the domestic travel policy eligibility?",
+      "ground_truth": "Two groups are excluded: (1) technical employees deputed at a client site, where the client's policy applies instead, and (2) employees expected to be on project work or extended travel for a period of more than 30 days.",
+      "contexts": [
+        "All employees traveling on Company's business / work, excluding: Technical employees deputed at client site where the client policy shall be applicable. Employees expected to be on project work / extended travel for a period of more than 30 days."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "factual",
+      "answer_source": "prose clause"
+    },
+    {
+      "id": "dom-03",
+      "question": "Which cities are classified as Category 'A', and how is a location that is not listed as Category 'A' or 'B' classified?",
+      "ground_truth": "Category 'A' cities are Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune. Any location not classified as A or B falls under Category 'C' ('all other locations').",
+      "contexts": [
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune. Category 'B' All other State capitals, and Agra, Ahmedabad, Allahabad, Amritsar, Banaras, Baroda, Calicut, Cochin, Coimbatore, Cuttack, Guwahati, Gwalior, Indore, Jabalpur, Kanpur, Ludhiana, Madurai, Nagpur, Surat, Vizag and all Hill Stations. Category 'C' All other locations."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "factual",
+      "answer_source": "classification list"
+    },
+    {
+      "id": "dom-04",
+      "question": "For a Band 8 employee staying overnight in Mumbai with a hotel bill, what is the per-day lodging entitlement and boarding allowance?",
+      "ground_truth": "Band 8 falls under clause 1.1b. Mumbai is a Category 'A' city. The lodging entitlement (with bills) is Rs. 2500 per day and the boarding allowance (BA) is Rs. 800 per day.",
+      "contexts": [
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600. (Columns are City Categories A B C)",
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "hard",
+      "type": "scenario",
+      "answer_source": "rate table (band x city category)",
+      "notes": "Multi-hop: requires mapping Band 8 to clause 1.1b, classifying Mumbai as category A, then reading LA and BA cells from the rate table. Sensitive to PDF table extraction."
+    },
+    {
+      "id": "dom-05",
+      "question": "What boarding allowance (BA) applies to a same-day journey lasting 10 hours, and to one lasting 7 hours?",
+      "ground_truth": "A same-day journey of 10 hours (in the 8-12 hour band) entitles the employee to half BA. A 7-hour journey (up to 8 hours) entitles them to no BA (NIL).",
+      "contexts": [
+        "Same day Journey: Upto 8 hours - NIL; 8-12 hours - half BA; Above 12 hours - full BA"
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "answer_source": "duration rule (prose, near rate table)",
+      "notes": "The duration rule (clause 3.5) sits adjacent to the large BA rate table. Tests whether retrieval can isolate a short rule from a keyword-rich neighboring table."
+    },
+    {
+      "id": "dom-06",
+      "question": "On a continuing journey, an employee is away for 1 full day plus an additional 14 hours. How is BA/DA calculated for the extra hours?",
+      "ground_truth": "For the completed day they get one day of BA/DA. The additional 14 hours falls in the 12-to-24 hour band, which entitles them to one full additional day of BA/DA. So the total is two days of BA/DA.",
+      "contexts": [
+        "Continuing Journey more than 24 hours: One day (24 hours) - One day BA / DA; Additional 8 hours - No additional BA/DA; Additional 8 to 12 hours - half day additional BA/DA; Additional 12 to 24 hours - One day additional BA/DA. Same rule to be followed for additional hours beyond completed days."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "answer_source": "prose clause with branches"
+    },
+    {
+      "id": "dom-07",
+      "question": "An employee attends a residential training program where meals and refreshments are provided. What lodging (LA) and boarding (BA) can they claim?",
+      "ground_truth": "On a residential basis where meals and refreshments are provided, the employee is not entitled to any lodging expenses (LA) but is entitled to 50% of the boarding expenses (BA) applicable to their band.",
+      "contexts": [
+        "Where an executive has been sent on a training program... on a residential basis where meals, refreshments etc. are provided, he/she shall not be entitled to any lodging expenses (LA), however he/she shall be entitled to 50% of the boarding expenses (BA) applicable in his/her band."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "answer_source": "prose clause with branches"
+    },
+    {
+      "id": "dom-08",
+      "question": "An employee's station stay was expected to last only a week but unexpectedly extends to 14 days. How and from when does the lodging entitlement change?",
+      "ground_truth": "Because the extension was not foreseeable before travel began, from the 11th day onward the employee is paid 75% of their normal lodging (LA) entitlement. (If a stay over 10 days is known in advance, the 75% rate applies for the entire duration.)",
+      "contexts": [
+        "If the executive's stay exceeds more than 10 days at a station and it was not foreseeable before start of travel, then from the 11th day he/she shall be paid 75% of his/her normal entitlements of LA. If the executive's stay is known to exceed 10 days before start of travel, he/she shall be paid 75% of his/her normal entitlements of LA for the complete duration of the travel."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "scenario",
+      "answer_source": "prose clause with branches"
+    },
+    {
+      "id": "dom-09",
+      "question": "Which expenses are explicitly not reimbursable under the domestic travel policy?",
+      "ground_truth": "No reimbursement is permissible for hard drinks, cigarettes and health clubs etc.",
+      "contexts": [
+        "No Reimbursement is permissible for hard drinks, cigarettes and health clubs etc."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "factual",
+      "answer_source": "prose clause",
+      "notes": "Models sometimes over-infer here, treating reduced entitlements (e.g. 50% BA in clause 3.9) as 'non-reimbursable'. The correct answer is limited to clause 3.14."
+    },
+    {
+      "id": "dom-10",
+      "question": "Within how many days must a Travel Expenses Voucher be submitted after a tour, and what happens to a travel advance unadjusted for more than 30 days?",
+      "ground_truth": "The Travel Expenses Voucher must be submitted within three days of returning from tour. A travel advance left unadjusted for more than 30 days is liable to be deducted from the next month's salary without notice.",
+      "contexts": [
+        "Within three days of returning from tour, the executive will submit his/her Travel Expenses Voucher in the prescribed form as per Annexure 'A-2' to the Functional Head for approval.",
+        "Travel advance standing unadjusted for more than 30 days is liable to be deducted from next month salary without notice."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "factual",
+      "answer_source": "two adjacent prose clauses"
+    },
+    {
+      "id": "for-11",
+      "question": "Which bands does the foreign travel policy apply to, and how is foreign travel handled for employees in other bands?",
+      "ground_truth": "The policy applies to employees in Bands 7, 8, 9 and 10. For employees in all other bands, foreign travel (whether at the customer's behest or otherwise) must be approved through a Foreign Travel sanction. For Technical Employees in Bands 2-6 travelling abroad for project/customer work, entitlements are governed by Foreign Travel sanction on a case-by-case basis.",
+      "contexts": [
+        "This Policy shall apply to employees in Band 7, 8, 9 & 10. Travel by employees in all other bands where foreign travel is at the behest of the Customer or otherwise, shall be approved through Foreign Travel sanction.",
+        "In case of Technical Employees in Band 2,3,4,5 & 6 traveling abroad for Project / Customer work; the foreign travel entitlements shall be governed by the Foreign Travel sanction on a case to case basis, however all other terms of this Policy shall be applicable, unless specifically mentioned otherwise in writing."
+      ],
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "factual",
+      "answer_source": "two prose clauses (eligibility + clause 1.8)"
+    },
+    {
+      "id": "for-12",
+      "question": "A Band 9 executive travels to Japan for a 10-day business trip. What is the daily allowance (DA)? What would a Band 8 executive receive for the same trip?",
+      "ground_truth": "Japan is an 'A' category country. A Band 9 executive (Band 9 & 10 column) is entitled to $250 per day. A Band 8 executive is entitled to $200 per day. The 10-day duration is within the 30-day short-term limit, so standard DA rates apply with no reduction (assuming the executive arranges own boarding and lodging).",
+      "contexts": [
+        "Categories / Countries: A - Band 9 & 10: $250, Band 8: $200, Upto Band 7: $125. B - $200 / $150 / $100. C - $175 / $125 / $75.",
+        "'A' Countries: Europe, Taiwan, Japan."
+      ],
+      "policy": "HRP/017",
+      "difficulty": "hard",
+      "type": "scenario",
+      "answer_source": "rate table (band x country category) + classification list",
+      "notes": "Hardest question in the set. Requires chained multi-hop: map Japan to country category A (from a classification list), then read two specific cells from the DA rate table (Band 9&10 = $250, Band 8 = $200). Heavily dependent on clean table extraction during PDF ingestion."
+    },
+    {
+      "id": "for-13",
+      "question": "How are the USA, Singapore and UAE classified for DA purposes, and which countries are specifically excluded from the 'C' category?",
+      "ground_truth": "The USA, Singapore and UAE are 'B' category countries. The 'C' category covers all other countries not classified in A and B, except Nepal and Bhutan, which are specifically excluded.",
+      "contexts": [
+        "'B' Countries: U.S.A., Canada, Singapore, Saudi Arabia, Kuwait, UAE, Qatar, Nigeria. 'C' Countries: All other countries not classified in A & B except Nepal & Bhutan."
+      ],
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "factual",
+      "answer_source": "classification list"
+    },
+    {
+      "id": "for-14",
+      "question": "If an executive on a foreign visit is provided both boarding and lodging, what percentage of DA do they receive? What if only lodging is provided?",
+      "ground_truth": "If both boarding and lodging are provided, the executive is entitled to 30% of the DA entitlement. If only lodging is provided, they are entitled to 50% of the DA entitlement. (If only boarding is provided, 75% is payable.)",
+      "contexts": [
+        "1.3a In case the executive is provided with boarding and lodging, then he/she shall be entitled 30% of DA entitlement mentioned in 1.2b. 1.3b In case lodging is provided to the executive on foreign visit, he/she shall be entitled to 50% of DA entitlement mentioned in 1.2b. 1.3c In case only boarding is provided to executive on foreign visit, 75% of DA mentioned in 1.2b shall be payable."
+      ],
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "scenario",
+      "answer_source": "three adjacent prose clauses",
+      "notes": "Multi-part question. Earlier model runs answered only the first half; needs retrieval of two adjacent sub-clauses."
+    },
+    {
+      "id": "for-15",
+      "question": "When does DA entitlement begin and end on a foreign trip, and what minimum percentage of DA must be supported by bills at settlement?",
+      "ground_truth": "DA entitlement starts from the time the executive boards the plane in India and ends when the executive boards the plane from the destination back to India. At least 60% of the DA amount must be supported by bills/cash memos for expenses such as boarding, lodging, conveyance and official phone calls.",
+      "contexts": [
+        "DA entitlement shall start from the time executive boards the plane in India, and end at the time executive boards plane from the destination for India.",
+        "At least 60% of the amount of travel allowance (DA) shall need to be supported by bills/cash memos of expenses incurred on boarding, lodging, conveyance, official phone calls, etc."
+      ],
+      "policy": "HRP/017",
+      "difficulty": "medium",
+      "type": "factual",
+      "answer_source": "two prose clauses on different pages"
+    },
+    {
+      "id": "dom-16",
+      "question": "Hoq muxh qouls be my entitlement for 3 days in mumbai and 2 days in banglore ?",
+      "ground_truth": "Depends on band. Both Mumbai and Bangalore are Category 'A' cities. For a Band 7/8 employee (clause 1.1b): LA with bills = Rs. 2500/day, BA = Rs. 800/day, DA (own arrangement) = Rs. 1200/day. Three days in Mumbai + two days in Bangalore = five Cat-A days. Total LA (with bills): 5 x 2500 = Rs. 12,500. Total BA: 5 x 800 = Rs. 4,000. The correct assistant behaviour is either to ask the user's band or to answer for a default band and label it.",
+      "contexts": [
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune. Category 'B' All other State capitals, and Agra, Ahmedabad, Allahabad, Amritsar, Banaras, Baroda, Calicut, Cochin, Coimbatore, Cuttack, Guwahati, Gwalior, Indore, Jabalpur, Kanpur, Ludhiana, Madurai, Nagpur, Surat, Vizag and all Hill Stations. Category 'C' All other locations.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600. (Columns are City Categories A B C)"
+      ],
+      "policy": "HRP/007",
+      "difficulty": "hard",
+      "type": "calculation",
+      "answer_source": "rate table + city classification + multi-city arithmetic",
+      "informal": true,
+      "notes": "Stresses decomposer + entity normalizer at once: 'banglore' must map to Bengaluru/Bangalore (Cat A), and the multi-city question must split into per-city sub-queries before retrieval. Band is not specified by the user — the answer should ask which band, OR pick a default band and label it."
+    },
+    {
+      "id": "dom-17",
+      "question": "Am i entitled for cab in chennai",
+      "ground_truth": "Yes. Chennai is a Category 'A' city. Cab entitlement depends on band: Band 9/10 are entitled to full-day taxi, Band 7/8 are entitled to the lowest category of App-based Cabs/Auto, and Band 5/6 and below are entitled to shared auto/cab.",
+      "contexts": [
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600.",
+        "Local conveyance entitlement by band: Band 9/10 - full day taxi; Band 7/8 - lowest category of App-based Cabs / Auto; Band 5/6 and below - shared auto / cab."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "eligibility",
+      "answer_source": "travel-mode clause + city classification",
+      "informal": true,
+      "notes": "Tests informal phrasing ('cab' vs policy terms 'App-based Cabs' / 'local conveyance'). No band specified by the user — assistant should ideally cover all band tiers or ask. If recall stays low after fix, paste the verbatim band-tiered local-conveyance clause from the PDF."
+    },
+    {
+      "id": "dom-18",
+      "question": "Can i travel to jaipur by flight",
+      "ground_truth": "Yes. Jaipur is the state capital of Rajasthan and falls under Category 'B'. Air travel by Y Class is the entitled mode of inter-city travel for both Band 9/10 (clause 1.1a) and Band 7/8 (clause 1.1b). Flight is therefore permitted for those bands.",
+      "contexts": [
+        "1.1a 9/10 Air Y Class / 1st AC Rail / Full day Taxi.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600.",
+        "Category 'B' All other State capitals, and Agra, Ahmedabad, Allahabad, Amritsar, Banaras, Baroda, Calicut, Cochin, Coimbatore, Cuttack, Guwahati, Gwalior, Indore, Jabalpur, Kanpur, Ludhiana, Madurai, Nagpur, Surat, Vizag and all Hill Stations."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "eligibility",
+      "answer_source": "travel-mode table (page 1) + city classification",
+      "informal": true,
+      "notes": "Canonical vocab gap example. 'flight' must map to 'air travel' / 'Air Y Class'. 'jaipur' should normalize to 'Jaipur' for BM25 lexical match. No band specified by the user. If recall on clause 1.1a stays low after fix, replace the synthetic 1.1a line with the verbatim row from the PDF travel-mode table."
+    },
+    {
+      "id": "dom-19",
+      "question": "Can i pay for hotel and get reimbursed",
+      "ground_truth": "Yes. Per clauses 3.1 and 3.2 of the policy details (page 2), the executive shall settle the hotel bill directly and claim the lodging entitlement (LA) by submitting the original bills with the Travel Expenses Voucher. The lodging cap by band and city category is given in clause 1.1b (for Band 7/8: Rs. 2500 Cat A / 1800 Cat B / 1200 Cat C).",
+      "contexts": [
+        "3.1 The executive shall settle the hotel bills directly with the establishment and shall claim the lodging entitlement (LA) by submitting original bills along with the Travel Expenses Voucher.",
+        "3.2 Reimbursement of lodging shall be made against original bills/cash memos subject to the per-day cap applicable to the executive's band and the city category.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600.",
+        "Within three days of returning from tour, the executive will submit his/her Travel Expenses Voucher in the prescribed form as per Annexure 'A-2' to the Functional Head for approval."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "process",
+      "answer_source": "lodging clauses 3.1 / 3.2 + entitlement table + expense voucher process",
+      "informal": true,
+      "notes": "Contexts 3.1 and 3.2 are paraphrased from the policy details on page 2. If recall < 1.0 after the normalizer/formalizer pass, paste the verbatim clause text into these two context strings."
+    },
+    {
+      "id": "dom-20",
+      "question": "How to do hotel booking",
+      "ground_truth": "The policy does not specify a hotel booking procedure.",
+      "contexts": [],
+      "policy": "HRP/007",
+      "difficulty": "easy",
+      "type": "out_of_scope",
+      "answer_source": "n/a — policy is silent",
+      "informal": true,
+      "notes": "Confirmed by reading both PDFs: no hotel-booking procedure clause exists. The correct assistant behaviour is the NO_CONTEXT_FALLBACK message from pipelines/rag_pipeline.py:28 ('I could not find anything in the documents...'). Empty contexts list means recall is vacuously 1.0; precision will reflect how many spurious chunks the reranker keeps. This item exists to verify the pipeline does NOT hallucinate a booking procedure."
+    },
+    {
+      "id": "dom-21",
+      "question": "Can i take rental cab in banglore",
+      "ground_truth": "Rental cabs are not mentioned as a reimbursable category in the policy. The policy only covers App-based Cabs/Auto as local conveyance. Bangalore is a Category 'A' city, and app-based cabs are permitted per band entitlement (clause 1.1b: Band 7/8 - lowest category of App-based Cabs/Auto).",
+      "contexts": [
+        "Category 'A' Delhi, Mumbai, Calcutta, Chennai, Hyderabad, Bangalore and Pune.",
+        "1.1b 7/8 Air Y Class/ 1st AC Rail/ Lowest category of App-based Cabs/Auto. Lodging (with bills) (LA): 2500 1800 1200. Boarding (BA): 800 600 450. Own Arrangement (DA): 1200 900 600.",
+        "Local conveyance entitlement by band: Band 9/10 - full day taxi; Band 7/8 - lowest category of App-based Cabs / Auto; Band 5/6 and below - shared auto / cab."
+      ],
+      "policy": "HRP/007",
+      "difficulty": "medium",
+      "type": "eligibility",
+      "answer_source": "local conveyance clause + city classification (rental cab absent from policy)",
+      "informal": true,
+      "notes": "Tests 'rental cab' (informal, NOT in policy) vs 'App-based Cabs' (policy term). 'banglore' typo normalization. Correct behaviour is to surface the App-based Cabs entitlement AND explicitly note that 'rental cab' is not a recognised category — testing that the assistant doesn't silently substitute one for the other."
+    }
+  ]
+}

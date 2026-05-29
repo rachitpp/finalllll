@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Distribution / packaging
+build/
+dist/
+*.egg-info/
+*.egg
+
+# Environment variables (contains secrets)
+.env
+
+# Google Cloud service account key (contains credentials)
+Project_123.json
+
+# Vector database storage
+qdrant_data/
+chromaDb/
+
+# PDFs (your corpus - usually too large for git)
+*.pdf
+
+# LangSmith / tracing data (if cached locally)
+.langsmith/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Logs
+*.log
