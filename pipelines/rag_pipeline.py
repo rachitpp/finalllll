@@ -3,7 +3,11 @@ from langchain_core.documents import Document
 from langchain_community.retrievers import BM25Retriever
 from langsmith import traceable
 
-from ingestion.vector_store import load_vector_store, load_summary_store
+from ingestion.vector_store import (
+    load_vector_store,
+    load_summary_store,
+    scroll_all_documents,
+)
 from retrieval.retrievers import (
     build_bm25_retrievers,
     build_vector_retriever,
@@ -19,6 +23,10 @@ from retrieval.decomposer import decompose_query
 from retrieval.rewrite import rewrite_query
 from retrieval.normalizer import normalize_query
 from conversation.memory import ConversationMemory
+from pipelines.entitlement import (
+    looks_like_entitlement_calc,
+    try_entitlement_answer,
+)
 from llm.models import get_llm
 from llm.prompts import ANSWER_PROMPT
 from config.settings import settings
@@ -43,6 +51,7 @@ class RAGPipeline:
         store = load_vector_store()
         self._store = store
         self.bm25_by_source = build_bm25_retrievers(store)
+        self._tables_by_source = self._build_table_index(store)
         self.cross_encoder = build_cross_encoder()
         self.llm = get_llm(streaming=True)
         self.memory = ConversationMemory(max_turns=settings.history_window)
@@ -50,7 +59,25 @@ class RAGPipeline:
         self._last_kept: list = []
         # Real source PDFs (the "all" key is the global BM25 index, not a doc).
         self._sources_all = sorted(self.bm25_by_source.keys() - {"all"})
-        logger.info("RAG pipeline initialized.")
+        logger.info(
+            "RAG pipeline initialized (%d table block(s) indexed for pinning).",
+            sum(len(v) for v in self._tables_by_source.values()),
+        )
+
+    @staticmethod
+    def _build_table_index(store) -> dict[str, list[Document]]:
+        """Group every ``is_table=True`` chunk by source PDF, once at startup.
+
+        Lets table pinning (see ``_pin_tables``) be a free dict lookup per
+        query instead of a Qdrant round-trip. Built from the same scroll the
+        BM25 builder uses, so it sees exactly the indexed corpus.
+        """
+        by_source: dict[str, list[Document]] = {}
+        for d in scroll_all_documents(store):
+            if d.metadata.get("is_table"):
+                src = d.metadata.get("source", "unknown")
+                by_source.setdefault(src, []).append(d)
+        return by_source
 
     def _pick_bm25(self, sources: list[str] | None) -> BM25Retriever:
         """Choose the BM25 index for a source scope.
@@ -141,6 +168,27 @@ class RAGPipeline:
             out += mq_bm25.invoke(variant)
         return out
 
+    def _pin_tables(self, sources: list[str] | None) -> List[Document]:
+        """Force every table chunk from the in-scope document(s) into the
+        candidate pool.
+
+        Rate/entitlement tables are markdown grids of category letters and
+        rupee amounts — they contain none of the user's keywords and embed
+        poorly, so BM25 + vector retrieval routinely fail to surface them.
+        (Observed: for "entitlement for 3 days in Mumbai and 2 in Bangalore"
+        the domestic rate table never entered the candidate pool, so the LLM
+        had no rates to ground on and fabricated them.) ``rerank_max_tables``
+        can only keep a table that is already a candidate, so the guarantee
+        has to happen here. Tables are reranked in a separate bucket from
+        prose, so pinning them never displaces a prose chunk — at most
+        ``rerank_max_tables`` of them survive.
+        """
+        scoped = sources if sources else self._sources_all
+        out: List[Document] = []
+        for src in scoped:
+            out += self._tables_by_source.get(src, [])
+        return out
+
     @traceable(name="rag_pipeline.retrieve")
     def retrieve(self, rewritten: str) -> List[Document]:
         """Full retrieval for an already-rewritten, standalone query.
@@ -166,6 +214,11 @@ class RAGPipeline:
         # Controlled by routing_strict_filter (see _should_do_global_pass).
         if self._should_do_global_pass(sources):
             candidates += self._hybrid_pass(sub_queries, None)
+
+        # Pin in-scope rate/entitlement tables: they embed poorly and are
+        # regularly missed by BM25/vector, yet multi-hop rate answers live in
+        # them. Reranker keeps the top `rerank_max_tables` (see _pin_tables).
+        candidates += self._pin_tables(sources)
 
         candidates = dedupe_docs(candidates)
 
@@ -213,8 +266,21 @@ class RAGPipeline:
             self.memory.add(rewritten, NO_CONTEXT_FALLBACK)
             return
 
-        # 4. Stream the answer from Gemini.
         context = format_docs(kept)
+
+        # 4. Deterministic fast-path for multi-day/multi-city money totals:
+        #    extract the rate cells with the LLM, do the arithmetic in Python.
+        #    Fails closed — returns None → fall through to the LLM answer below.
+        if settings.deterministic_entitlement_calc and looks_like_entitlement_calc(rewritten):
+            rendered = try_entitlement_answer(rewritten, context, self._table_citation())
+            if rendered:
+                logger.info("Answered via deterministic entitlement calculator.")
+                for line in rendered.splitlines(keepends=True):
+                    yield line
+                self.memory.add(rewritten, rendered)
+                return
+
+        # 5. Stream the answer from Gemini.
         messages = ANSWER_PROMPT.format_messages(
             context=context, question=rewritten
         )
@@ -241,6 +307,14 @@ class RAGPipeline:
         # 5. Save the standalone (rewritten) question so future follow-ups
         #     resolve pronouns against the unambiguous version.
         self.memory.add(rewritten, "".join(collected))
+
+    def _table_citation(self) -> str | None:
+        """`(source, p.N)` of the first table chunk in the last retrieval, for
+        citing the rate source on a deterministic-calculator answer."""
+        for d in self._last_kept:
+            if d.metadata.get("is_table"):
+                return f"{d.metadata.get('source', '?')}, p.{d.metadata.get('page', '?')}"
+        return None
 
     def reset(self) -> None:
         """Clear conversation memory for a fresh session."""

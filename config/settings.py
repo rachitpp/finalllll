@@ -34,7 +34,24 @@ class Settings:
     llm_model: str = "gemini-2.5-flash"
     llm_location: str = "us-central1"
     llm_temperature: float = 0.2
-    llm_max_tokens: int = 2048
+    # Gemini 2.5 Flash answers with thinking ON (see get_llm), and thinking
+    # tokens are drawn from THIS same budget before any visible text. At 2048
+    # the longest answers — multi-band × multi-city entitlement breakdowns
+    # (4 bands × 2 scenarios × N cities) — had their visible output truncated
+    # mid-calculation because hidden thinking had already spent most of it.
+    # 8192 leaves room for both the reasoning and the full written breakdown.
+    llm_max_tokens: int = 8192
+
+    # --- Deterministic entitlement calculator ---
+    # When True, multi-day/multi-city "how much do I get" queries are answered
+    # by extracting the rate cells with the LLM and doing the arithmetic in
+    # Python (pipelines/entitlement.py), instead of asking the LLM to compute.
+    # Removes math errors and mid-calculation truncation. Fails closed: any
+    # extraction/validation miss falls back to the normal LLM answer path, so
+    # this is safe to toggle. Default False so it can be A/B'd against the
+    # prompt-only path. See ANSWER_PROMPT's "entitlement totals" rule (the
+    # fallback) — once you trust this path you can trim that rule.
+    deterministic_entitlement_calc: bool = False
 
     # --- Vector store (Qdrant Cloud) ---
     qdrant_url: str = field(default_factory=lambda: os.environ.get("CLUSTER_ENDPOINT", ""))
